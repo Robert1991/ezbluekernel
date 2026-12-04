@@ -1,0 +1,8 @@
+/.toolchain-r53/
+/.toolchain-r53.tmp.*/
+*.pkg.tar.xz
+/build/
+/ezbluekernel.bin
+/ezbluekernel.elf
+/ezbluekernel.gba
+/ezbluekernel.map

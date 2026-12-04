@@ -809,7 +809,7 @@ restore2_IO:        @; IOaddress, offset
 	.ltorg
 	.align
 spend_0x80:
-	.word 0x0203FE00   @; default
+	.word 0x0203FE20   @; default
 Rompage_ingame:
 	.word 0x400   @; default
 RTS_file_FAT:
