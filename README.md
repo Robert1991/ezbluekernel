@@ -84,9 +84,7 @@ generate `ezbluekernel.bin`.
 
 The top-level [LICENSE](LICENSE) is Apache 2.0. Bundled components can have
 their own terms, including [miniLZO](emusrc/src/minilzo.107/COPYING). The r53
-archive identifies its license as `various` and is a local input. The GBA
-support files include the libgba and Maxmod license notices under
-`.toolchain-r53/opt/devkitpro/libgba/`. The original
+archive identifies its license as `various` and is a local input. The original
 vendor tree already contains `image.bin` and `Link_kernel_image.exe`.
 Separate licensing information for these binaries was not identified in the
 tree. Review the terms for all bundled components and vendor binaries before
