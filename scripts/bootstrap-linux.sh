@@ -23,6 +23,8 @@ printf '%s\n' "$checksum  $1" | sha256sum --check --status || {
     exit 1
 }
 
+echo "Verified the devkitARM r53 archive checksum."
+
 image=devkitpro/devkitarm@sha256:1acab59884288115af0e70782a9b69017a8cc6bad69542b24e8652233f215c56
 copy_gba_support() {
     local archive_support='
@@ -46,16 +48,21 @@ copy_gba_support() {
 staging=$(mktemp -d "$root/.toolchain-r53.tmp.XXXXXXXX")
 trap 'rm -rf -- "$staging"' EXIT
 tar -xJf "$1" -C "$staging" --no-same-owner opt/devkitpro
+echo "Extracted the devkitARM r53 toolchain."
 
 devkitpro="$staging/opt/devkitpro"
 copy_gba_support "${2:-}" | tar xf - -C "$devkitpro" --no-same-owner
+echo "Installed the GBA libraries and build tools."
 
 for tool in gcc g++ as ar gcc-ar objcopy; do
     ln -s "$root/scripts/wine-tool.sh" "$devkitpro/devkitARM/bin/arm-none-eabi-$tool"
 done
+echo "Set up the Wine wrappers."
 
 touch "$staging/.ready"
 if ! mv -Tn -- "$staging" "$toolchain" || [[ -d "$staging" ]]; then
     echo "Toolchain destination appeared during setup: $toolchain" >&2
     exit 1
 fi
+
+echo "Bootstrap complete. Toolchain installed at $toolchain"
